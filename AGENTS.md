@@ -39,4 +39,4 @@ mix mob.validate_plugin
 
 ## Release
 
-Not released yet; no release workflow. Version bumps and Hex publishes need Kevin's approval. When it's released, add the first-party `release.yml` (as in `mob_biometric`), which signs with the shared mob key (`priv/mob_plugin.pub` is that key) and publishes on a version bump. Never commit `priv/mob_plugin.sig`.
+`.github/workflows/release.yml` (same as `mob_biometric`) runs when `mix.exs` changes on master: it tags `vX.Y.Z`, creates the GitHub Release, signs `priv/mob_plugin.sig` with the shared mob key (`MOB_PLUGIN_SIGN_KEY`; `priv/mob_plugin.pub` is that key) and publishes to Hex (`HEX_API_KEY`). Version bumps need Kevin's approval. Never commit `priv/mob_plugin.sig`.
