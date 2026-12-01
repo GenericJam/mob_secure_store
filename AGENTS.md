@@ -39,4 +39,4 @@ mix mob.validate_plugin
 
 ## Release
 
-`.github/workflows/release.yml` (same as `mob_biometric`) runs when `mix.exs` changes on master: it tags `vX.Y.Z`, creates the GitHub Release, signs `priv/mob_plugin.sig` with the shared mob key (`MOB_PLUGIN_SIGN_KEY`; `priv/mob_plugin.pub` is that key) and publishes to Hex (`HEX_API_KEY`). Version bumps need Kevin's approval. Never commit `priv/mob_plugin.sig`.
+`.github/workflows/release.yml` (same as `mob_biometric`) runs when `mix.exs` changes on master (any `mix.exs` change on master is treated as a release; the Hex/tag steps skip versions already out): it tags `X.Y.Z`, creates the GitHub Release, signs `priv/mob_plugin.sig` with the shared mob key (`MOB_PLUGIN_SIGN_KEY`; `priv/mob_plugin.pub` is that key) and publishes to Hex (`HEX_API_KEY`). Version bumps need Kevin's approval. Never commit `priv/mob_plugin.sig`.

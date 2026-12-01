@@ -143,6 +143,18 @@ jobs:
             echo "package=$pkg" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Require signing key (never publish an unsigned plugin)
+        if: env.HEX_API_KEY != '' && steps.hex_check.outputs.exists == 'false' && env.MOB_PLUGIN_SIGN_KEY == ''
+        run: |
+          echo "::error::MOB_PLUGIN_SIGN_KEY is not set — refusing to publish an unsigned plugin."
+          exit 1
+
+      - name: Validate plugin manifest
+        if: env.HEX_API_KEY != '' && steps.hex_check.outputs.exists == 'false'
+        run: |
+          mix deps.get
+          mix mob.validate_plugin
+
       - name: Verify signing key matches committed public key (fail-safe before publish)
         if: env.HEX_API_KEY != '' && steps.hex_check.outputs.exists == 'false' && env.MOB_PLUGIN_SIGN_KEY != ''
         run: |
