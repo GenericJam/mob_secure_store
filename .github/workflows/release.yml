@@ -26,6 +26,8 @@ permissions:
 jobs:
   release:
     name: Release from mix.exs
+    # Manual runs can pick any ref; only master may tag and publish.
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     env:
       # Reads the repo secret. Steps that need it gate on
@@ -69,7 +71,11 @@ jobs:
         run: |
           tag="${{ steps.version.outputs.version }}"
           if git rev-parse "refs/tags/$tag" >/dev/null 2>&1; then
-            echo "::notice::Tag $tag already exists — skipping tag creation"
+            if [ "$(git rev-parse "refs/tags/$tag^{commit}")" != "$(git rev-parse HEAD)" ]; then
+              echo "::error::Tag $tag exists but points at another commit — refusing to publish HEAD under it. Bump the version."
+              exit 1
+            fi
+            echo "::notice::Tag $tag already exists at HEAD — skipping tag creation"
           else
             git tag "$tag"
             git push origin "$tag"
